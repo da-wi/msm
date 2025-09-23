@@ -21,9 +21,9 @@
 #'
 #' \code{hmmUnif}, \code{hmmNorm}, \code{hmmLNorm}, \code{hmmExp},
 #' \code{hmmGamma}, \code{hmmWeibull}, \code{hmmPois}, \code{hmmBinom},
-#' \code{hmmTNorm}, \code{hmmNBinom} and \code{hmmBeta} represent Uniform,
+#' \code{hmmTNorm}, \code{hmmNBinom}, \code{hmmZINBinom} and \code{hmmBeta} represent Uniform,
 #' Normal, log-Normal, exponential, Gamma, Weibull, Poisson, Binomial,
-#' truncated Normal, negative binomial and beta distributions, respectively,
+#' truncated Normal, negative binomial, zero-inflated negative binomial, and beta distributions, respectively,
 #' with parameterisations the same as the default parameterisations in the
 #' corresponding base R distribution functions.
 #'
@@ -75,8 +75,8 @@
 #' @name hmm-dists
 #' @aliases hmm-dists hmmCat hmmIdent hmmUnif hmmNorm hmmLNorm hmmExp hmmGamma
 #' hmmWeibull hmmPois hmmBinom hmmTNorm hmmMETNorm hmmMEUnif hmmNBinom
-#' hmmBetaBinom hmmBeta hmmT
-#' @param prob (\code{hmmCat}) Vector of probabilities of observing category
+#' hmmBetaBinom hmmBeta hmmT hmmZINBinom
+#' @param prob (\code{hmmCat, hmmZINBinom}) Vector of probabilities of observing category
 #' \code{1, 2, \dots{}, length(prob)} respectively.  Or the probability
 #' governing a binomial or negative binomial distribution.
 #' @param basecat (\code{hmmCat}) Category which is considered to be the
@@ -104,8 +104,9 @@
 #' \code{\link{dgamma}}), or unstandardised Student t distribution.
 #' @param df Degrees of freedom of the Student t distribution.
 #' @param size Order of a Binomial distribution (see \code{\link{dbinom}}).
-#' @param disp Dispersion parameter of a negative binomial distribution, also
-#' called \code{size} or \code{order}.  (see \code{\link{dnbinom}}).
+#' @param disp (\code{hmmNBinom,hmmZINBinom})Dispersion parameter of a negative
+#' binomial distribution, also called \code{size} or \code{order}.  (see 
+#' \code{\link{dnbinom}}).
 #' @param meanp Mean outcome probability in a beta-binomial distribution
 #' @param sdp Standard deviation describing the overdispersion of the outcome
 #' probability in a beta-binomial distribution
@@ -118,6 +119,8 @@
 #' @param meanerr (\code{hmmMETNorm,hmmUnif}) Additional shift in the
 #' measurement error, fixed to 0 by default.  This may be modelled in terms of
 #' covariates.
+#' @param bernpi (\code{hmmZINBinom}) Probability of an excess zero 
+#' (zero-inflation parameter).
 #' @return Each function returns an object of class \code{hmmdist}, which is a
 #' list containing information about the model.  The only component which may
 #' be useful to end users is \code{r}, a function of one argument \code{n}

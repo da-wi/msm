@@ -19,6 +19,7 @@
 \alias{hmmBetaBinom}
 \alias{hmmBeta}
 \alias{hmmT}
+\alias{hmmZINBinom}
 \title{Hidden Markov model constructors}
 \usage{
 hmmCat(prob, basecat)
@@ -54,9 +55,11 @@ hmmMETNorm(mean, sd, lower, upper, sderr, meanerr = 0)
 hmmMEUnif(lower, upper, sderr, meanerr = 0)
 
 hmmT(mean, scale, df)
+
+hmmZINBinom(disp, prob, bernpi)
 }
 \arguments{
-\item{prob}{(\code{hmmCat}) Vector of probabilities of observing category
+\item{prob}{(\code{hmmCat, hmmZINBinom}) Vector of probabilities of observing category
 \code{1, 2, \dots{}, length(prob)} respectively.  Or the probability
 governing a binomial or negative binomial distribution.}
 
@@ -103,8 +106,9 @@ Weibull distribution (see \code{\link{dgamma}}, \code{\link{dweibull}}).}
 \item{sdp}{Standard deviation describing the overdispersion of the outcome
 probability in a beta-binomial distribution}
 
-\item{disp}{Dispersion parameter of a negative binomial distribution, also
-called \code{size} or \code{order}.  (see \code{\link{dnbinom}}).}
+\item{disp}{(\code{hmmNBinom,hmmZINBinom})Dispersion parameter of a negative
+binomial distribution, also called \code{size} or \code{order}.  (see 
+\code{\link{dnbinom}}).}
 
 \item{shape1, shape2}{First and second parameters of a beta distribution (see
 \code{\link{dbeta}}).}
@@ -117,6 +121,9 @@ measurement error, fixed to 0 by default.  This may be modelled in terms of
 covariates.}
 
 \item{df}{Degrees of freedom of the Student t distribution.}
+
+\item{bernpi}{(\code{hmmZINBinom}) Probability of an excess zero 
+(zero-inflation parameter).}
 }
 \value{
 Each function returns an object of class \code{hmmdist}, which is a
@@ -146,9 +153,9 @@ special \code{hmmIdent} value must be the first of the multiple outcomes.
 
 \code{hmmUnif}, \code{hmmNorm}, \code{hmmLNorm}, \code{hmmExp},
 \code{hmmGamma}, \code{hmmWeibull}, \code{hmmPois}, \code{hmmBinom},
-\code{hmmTNorm}, \code{hmmNBinom} and \code{hmmBeta} represent Uniform,
+\code{hmmTNorm}, \code{hmmNBinom}, \code{hmmZINBinom} and \code{hmmBeta} represent Uniform,
 Normal, log-Normal, exponential, Gamma, Weibull, Poisson, Binomial,
-truncated Normal, negative binomial and beta distributions, respectively,
+truncated Normal, negative binomial, zero-inflated negative binomial, and beta distributions, respectively,
 with parameterisations the same as the default parameterisations in the
 corresponding base R distribution functions.
 

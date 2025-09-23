@@ -58,7 +58,7 @@ supported.
 }
 \examples{
 
-## Simulate data from a Markov model 
+## Simulate data from a Markov model
 nsubj <- 30; nobspt <- 5
 sim.df <- data.frame(subject = rep(1:nsubj, each=nobspt),
                      time = seq(0, 20, length=nobspt))
@@ -76,7 +76,7 @@ dat$obs1[dat$state==2] <- rbinom(sum(dat$state==2), 40, 0.5)
 dat$obs2[dat$state==2] <- rbinom(sum(dat$state==2), 40, 0.5)
 dat$obs <- cbind(obs1 = dat$obs1, obs2 = dat$obs2)
 
-## Fitted model should approximately recover true parameters 
+## Fitted model should approximately recover true parameters
 msm(obs ~ time, subject=subject, data=dat, qmatrix=two.q,
     hmodel = list(hmmBinom(size=40, prob=0.2),
                   hmmBinom(size=40, prob=0.2)))
@@ -84,7 +84,7 @@ msm(obs ~ time, subject=subject, data=dat, qmatrix=two.q,
 ### EXAMPLE 2
 ## Generate two observations at each time from different
 ## outcome distributions:
-## Bin(40, 0.1) and Bin(40, 0.2) for state 1, 
+## Bin(40, 0.1) and Bin(40, 0.2) for state 1,
 dat$obs1 <- dat$obs2 <- NA
 dat$obs1[dat$state==1] <- rbinom(sum(dat$state==1), 40, 0.1)
 dat$obs2[dat$state==1] <- rbinom(sum(dat$state==1), 40, 0.2)
@@ -94,10 +94,10 @@ dat$obs1[dat$state==2] <- rbinom(sum(dat$state==2), 40, 0.6)
 dat$obs2[dat$state==2] <- rbinom(sum(dat$state==2), 40, 0.5)
 dat$obs <- cbind(obs1 = dat$obs1, obs2 = dat$obs2)
 
-## Fitted model should approximately recover true parameters 
-msm(obs ~ time, subject=subject, data=dat, qmatrix=two.q,   
+## Fitted model should approximately recover true parameters
+msm(obs ~ time, subject=subject, data=dat, qmatrix=two.q,
     hmodel = list(hmmMV(hmmBinom(size=40, prob=0.3),
-                        hmmBinom(size=40, prob=0.3)),                 
+                        hmmBinom(size=40, prob=0.3)),
                  hmmMV(hmmBinom(size=40, prob=0.3),
                        hmmBinom(size=40, prob=0.3))),
     control=list(maxit=10000))
