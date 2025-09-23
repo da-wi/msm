@@ -1,6 +1,8 @@
 msm
 ===
 
+[![R-CMD-check](https://github.com/da-wi/msm/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/da-wi/msm/actions/workflows/R-CMD-check.yaml)
+
 Fork of the [msm](http://cran.r-project.org/package=msm) R package for continuous-time multi-state modelling of panel data implementing a zero-inflated negative binomial model. 
 
 ### 📌 Key addition
