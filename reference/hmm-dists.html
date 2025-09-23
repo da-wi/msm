@@ -89,7 +89,9 @@ variables is currently not supported.</p>
 <span></span>
 <span><span class="fu">hmmMEUnif</span><span class="op">(</span><span class="va">lower</span>, <span class="va">upper</span>, <span class="va">sderr</span>, meanerr <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">hmmT</span><span class="op">(</span><span class="va">mean</span>, <span class="va">scale</span>, <span class="va">df</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">hmmT</span><span class="op">(</span><span class="va">mean</span>, <span class="va">scale</span>, <span class="va">df</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">hmmZINBinom</span><span class="op">(</span><span class="va">disp</span>, <span class="va">prob</span>, <span class="va">bernpi</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -97,7 +99,7 @@ variables is currently not supported.</p>
 
 
 <dl><dt id="arg-prob">prob<a class="anchor" aria-label="anchor" href="#arg-prob"></a></dt>
-<dd><p>(<code>hmmCat</code>) Vector of probabilities of observing category
+<dd><p>(<code>hmmCat, hmmZINBinom</code>) Vector of probabilities of observing category
 <code>1, 2, ...{}, length(prob)</code> respectively.  Or the probability
 governing a binomial or negative binomial distribution.</p></dd>
 
@@ -174,8 +176,9 @@ probability in a beta-binomial distribution</p></dd>
 
 
 <dt id="arg-disp">disp<a class="anchor" aria-label="anchor" href="#arg-disp"></a></dt>
-<dd><p>Dispersion parameter of a negative binomial distribution, also
-called <code>size</code> or <code>order</code>.  (see <code><a href="https://rdrr.io/r/stats/NegBinomial.html" class="external-link">dnbinom</a></code>).</p></dd>
+<dd><p>(<code>hmmNBinom,hmmZINBinom</code>)Dispersion parameter of a negative
+binomial distribution, also called <code>size</code> or <code>order</code>.  (see
+<code><a href="https://rdrr.io/r/stats/NegBinomial.html" class="external-link">dnbinom</a></code>).</p></dd>
 
 
 <dt id="arg-shape-shape-">shape1, shape2<a class="anchor" aria-label="anchor" href="#arg-shape-shape-"></a></dt>
@@ -197,6 +200,11 @@ covariates.</p></dd>
 <dt id="arg-df">df<a class="anchor" aria-label="anchor" href="#arg-df"></a></dt>
 <dd><p>Degrees of freedom of the Student t distribution.</p></dd>
 
+
+<dt id="arg-bernpi">bernpi<a class="anchor" aria-label="anchor" href="#arg-bernpi"></a></dt>
+<dd><p>(<code>hmmZINBinom</code>) Probability of an excess zero
+(zero-inflation parameter).</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -217,9 +225,9 @@ outcomes, (see <code><a href="hmmMV.html">hmmMV</a></code>), the outcome in the 
 special <code>hmmIdent</code> value must be the first of the multiple outcomes.</p>
 <p><code>hmmUnif</code>, <code>hmmNorm</code>, <code>hmmLNorm</code>, <code>hmmExp</code>,
 <code>hmmGamma</code>, <code>hmmWeibull</code>, <code>hmmPois</code>, <code>hmmBinom</code>,
-<code>hmmTNorm</code>, <code>hmmNBinom</code> and <code>hmmBeta</code> represent Uniform,
+<code>hmmTNorm</code>, <code>hmmNBinom</code>, <code>hmmZINBinom</code> and <code>hmmBeta</code> represent Uniform,
 Normal, log-Normal, exponential, Gamma, Weibull, Poisson, Binomial,
-truncated Normal, negative binomial and beta distributions, respectively,
+truncated Normal, negative binomial, zero-inflated negative binomial, and beta distributions, respectively,
 with parameterisations the same as the default parameterisations in the
 corresponding base R distribution functions.</p>
 <p><code>hmmT</code> is the Student t distribution with general mean \(\mu\),
